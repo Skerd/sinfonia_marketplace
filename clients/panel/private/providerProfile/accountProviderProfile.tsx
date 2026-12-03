@@ -22,7 +22,7 @@ import ProviderProfileSection, {type ProviderProfileSectionField} from "./provid
 
 const PROFILES_REQUEST: HttpRequest = {method: "POST", url: "/api/marketplace/providerProfile"};
 const CREATE_PROFILE_REQUEST: HttpRequest = {method: "PUT", url: "/api/marketplace/providerProfile"};
-const SECTIONS: ProviderProfileSectionField[] = ["bio", "skills", "timezone", "availability", "portfolio"];
+const SECTIONS: ProviderProfileSectionField[] = ["bio", "skills", "timezone", "availability", "portfolio", "portfolioVideos"];
 
 type AccountProviderProfileProps = WithLanguageType & {
     specificUserId?: string;

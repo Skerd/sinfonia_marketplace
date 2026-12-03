@@ -17,7 +17,7 @@ import {editProviderProfileFormSchema} from "armonia/src/modules/marketplace/api
 import type {ProviderProfile} from "armonia/src/modules/marketplace/api/marketplace/private/providerProfile/providerProfile.dto.ts";
 import {providerProfileInitialValues, type ProviderProfileFormValues} from "./editProviderProfile.tsx";
 
-export type ProviderProfileSectionField = "bio" | "skills" | "timezone" | "availability" | "portfolio";
+export type ProviderProfileSectionField = "bio" | "skills" | "timezone" | "availability" | "portfolio" | "portfolioVideos";
 
 /** Section heading per field — keys from the edit form dictionary this component shares. */
 const SECTION_TITLE_KEYS: Record<ProviderProfileSectionField, string> = {
@@ -26,6 +26,7 @@ const SECTION_TITLE_KEYS: Record<ProviderProfileSectionField, string> = {
     timezone: "form.timezoneLabel",
     availability: "form.section.availability",
     portfolio: "form.section.portfolio",
+    portfolioVideos: "form.portfolioVideosLabel",
 };
 
 function findFieldNode(nodes: ViewNode[] | undefined, name: string): ViewNode | undefined {
@@ -109,9 +110,14 @@ function ProviderProfileSection({
         display = profile.availability?.length ? (
             <WeeklyHours rows={profile.availability} closedLabel={String(resolveLanguageKey("account.notAvailable"))} />
         ) : empty;
-    } else {
+    } else if (field === "portfolio") {
         display = profile.portfolio?.length ? (
             <SheetMediaFilesStrip media={profile.portfolio} resolveLanguageKey={resolveLanguageKey} />
+        ) : empty;
+    } else {
+        // A clip opens in the file preview, which plays it.
+        display = profile.portfolioVideos?.length ? (
+            <SheetMediaFilesStrip media={profile.portfolioVideos} resolveLanguageKey={resolveLanguageKey} />
         ) : empty;
     }
 

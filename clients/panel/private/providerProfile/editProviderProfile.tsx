@@ -25,6 +25,7 @@ export function providerProfileInitialValues(
         bio: writeFields.bio ? (data.bio ?? "") : undefined,
         timezone: writeFields.timezone ? (data.timezone ?? "") : undefined,
         portfolio: writeFields.portfolio ? (data.portfolio?.map((m) => m._id) ?? []) : undefined,
+        portfolioVideos: writeFields.portfolioVideos ? (data.portfolioVideos?.map((m) => m._id) ?? []) : undefined,
         availability: writeFields.availability
             ? (data.availability ?? []).map((slot) => ({
                   dayOfWeek: String(slot.dayOfWeek),

@@ -15,6 +15,7 @@ export default createGenericCreatePage<CreateProviderProfileFormType>({
         bio: "",
         skills: [],
         portfolio: [],
+        portfolioVideos: [],
         availability: [],
         timezone: timeZone,
     }),

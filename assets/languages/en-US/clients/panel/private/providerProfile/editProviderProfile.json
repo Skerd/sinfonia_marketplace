@@ -19,6 +19,7 @@
     "bioLabel": "Bio",
     "bioPlaceholder": "Tell clients about yourself...",
     "portfolioLabel": "Portfolio images",
+    "portfolioVideosLabel": "Portfolio videos",
     "timezoneLabel": "Time zone",
     "timezonePlaceholder": "The company's time zone if left empty",
     "section": {

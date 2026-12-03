@@ -55,6 +55,7 @@ function ProviderPage({resolveLanguageKey, languageCode}: WithLanguageType) {
 
     const {provider, listings} = data;
     const portfolio = (provider.portfolio ?? []).map(resolvePublicMediaUrl).filter((url): url is string => Boolean(url));
+    const portfolioVideos = (provider.portfolioVideos ?? []).map(resolvePublicMediaUrl).filter((url): url is string => Boolean(url));
 
     return (
         <div className="flex flex-col gap-14 sm:gap-20">
@@ -128,12 +129,15 @@ function ProviderPage({resolveLanguageKey, languageCode}: WithLanguageType) {
                 </div>
             </section>
 
-            {portfolio.length > 0 && (
+            {(portfolio.length > 0 || portfolioVideos.length > 0) && (
                 <section className="flex flex-col gap-6" aria-labelledby="shop-provider-portfolio">
                     <h2 id="shop-provider-portfolio" className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">{resolveLanguageKey("portfolio")}</h2>
                     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
                         {portfolio.map(url => (
                             <img key={url} src={url} alt="" loading="lazy" className="aspect-square w-full rounded-2xl bg-muted object-cover" />
+                        ))}
+                        {portfolioVideos.map(url => (
+                            <video key={url} src={url} controls playsInline preload="metadata" className="col-span-2 aspect-video w-full rounded-2xl bg-black object-contain" />
                         ))}
                     </div>
                 </section>
