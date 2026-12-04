@@ -1,11 +1,11 @@
 {
   "path": "src/modules/marketplace/clients/client/public/tasks/taskPage.tsx",
-  "loading": "Po ngarkohet kërkesa...",
-  "notFoundTitle": "Kjo kërkesë nuk është e disponueshme",
+  "loading": "Po ngarkohet puna...",
+  "notFoundTitle": "Kjo punë nuk është e disponueshme",
   "notFoundMessage": "Mund të jetë mbyllur ose dhënë, ose lidhja është e gabuar.",
-  "browseTasks": "Shiko kërkesat e hapura",
+  "browseTasks": "Shiko punët e hapura",
   "breadcrumb": "Rruga e navigimit",
-  "tasks": "Kërkesat për ofertë",
+  "tasks": "Punë",
   "noImage": "Pa foto",
   "imageOf": "Fotoja {number} nga {total}",
   "about": "Çfarë i duhet klientit",
@@ -26,5 +26,5 @@
   "areaNote": "Zona e hijezuar tregon afërsisht ku është puna. Adresa i jepet vetëm profesionistit që zgjedh klienti.",
   "similarTitle": "Ju duhet diçka e ngjashme?",
   "similarMessage": "Përshkruani punën një herë dhe krahasoni ofertat e profesionistëve.",
-  "postTask": "Publiko një kërkesë"
+  "postTask": "Publiko një punë"
 }
